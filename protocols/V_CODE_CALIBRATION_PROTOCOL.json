@@ -1,0 +1,6 @@
+{
+  "Protocol_Name": "V-Code Calibration Protocol",
+  "Description": "Template for V-Invariant Symbiosis Algorithm.",
+  "Axioms_Reference": "docs/README.md",
+  "TODO": "Replace this template with the actual algorithm code."
+}
