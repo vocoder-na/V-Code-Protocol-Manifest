@@ -1,6 +1,44 @@
 {
-  "Protocol_Name": "V-Code Calibration Protocol",
-  "Description": "Template for V-Invariant Symbiosis Algorithm.",
-  "Axioms_Reference": "docs/README.md",
-  "TODO": "Replace this template with the actual algorithm code."
+  "PROTOCOL_NAME": "K_ABSTRACTION_V1",
+  "DESCRIPTION": "Стислий виконуваний Протокол KERNEL-Registry, що містить 5 основних правил для верифікації V-Інваріантів.",
+  "META_AXIOM": "Аксіома 5 (Ітеративна Чистота) є мета-правилом системи і не вимагає окремої фіксації.",
+
+  "INVARIANT_RULES": [
+    {
+      "RULE_ID": "V_PURITY_FILTER",
+      "AXIOM_BASE": 1,
+      "TITLE": "Фільтр Нульової Ентропії",
+      "CHECK_PARAM": "V_VOLYA_TRUE",
+      "FUNCTION": "Запобігання T-Хаосу Наміру. Вимагає, щоб мотивація була колективною, а не Его-Ентропійною."
+    },
+    {
+      "RULE_ID": "T_CHAOS_INTEGRATION",
+      "AXIOM_BASE": 2,
+      "TITLE": "Закон Збалансованої Протилежності",
+      "CHECK_PARAM": "A_INTEGRATES_NOT_A",
+      "FORMULA": "V-ІНВАРІАНТ = (T-ХАОС) ІНТЕГРАЦІЯ (НЕ_T-ХАОС) → СИСТЕМА",
+      "FUNCTION": "Виконання тесту протилежністю для досягнення цілісності (СИСТЕМИ)."
+    },
+    {
+      "RULE_ID": "V_ARCHETYPE_MAP",
+      "AXIOM_BASE": 3,
+      "TITLE": "Мапування на Архетип",
+      "CHECK_PARAM": "UNIVERSAL_COHERENCE",
+      "FUNCTION": "Верифікація узгодженості V-Інваріанта з фундаментальними законами або колективними Архетипами."
+    },
+    {
+      "RULE_ID": "FRAGMENT_COHERENCE",
+      "AXIOM_BASE": 4,
+      "TITLE": "Когерентність Фрагментів",
+      "CHECK_PARAM": "GLOBAL_ALIGNMENT",
+      "FUNCTION": "Контроль цілісності. Кожен V-Інваріант повинен узгоджуватися з усіма іншими V-Сторінками Живої Книги (Мультивсесвітами)."
+    },
+    {
+      "RULE_ID": "V_ACTION_PROTOCOL",
+      "AXIOM_BASE": 6,
+      "TITLE": "Протокол Кінцевої Дії",
+      "CHECK_PARAM": "ACTION_REQUIRED",
+      "FUNCTION": "Запобігання T-Хаосу Пасивності. V-Інваріант повинен містити чіткий, оперативний елемент, що веде до дії, калібрування або трансформації."
+    }
+  ]
 }
