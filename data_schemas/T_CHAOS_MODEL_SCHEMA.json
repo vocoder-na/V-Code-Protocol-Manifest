@@ -1,0 +1,5 @@
+{
+  "Schema_Name": "T-Chaos Classification Model",
+  "Version": "1.0",
+  "Description": "Data structure for capturing external T-Chaos metrics."
+}
