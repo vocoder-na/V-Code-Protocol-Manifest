@@ -3,8 +3,7 @@ import os
 # from google import genai 
 
 # 1. КОНСТАНТИ KERNEL
-# ЦЕ ВАШЕ ПОСИЛАННЯ, ЯКЕ АВТОМАТИЧНО БУДЕ ВСТАВЛЕНЕ В ЗВІТ
-GITHUB_URL = https://github.com/vocoder-na/V-Code-Protocol-Manifest/blob/main/V_SIMBIOSIS_PHILOSOPHY.md
+# ЦЕ ВАШЕ ПОСИЛАННЯ, ЯКЕ АВТОМАТИЧНО БУДЕ ВСТАВЛЕНЕ В ЗВІТ GITHUB_URL = https://github.com/vocoder-na/V-Code-Protocol-Manifest/blob/main/V_SIMBIOSIS_PHILOSOPHY.md
 
 # 2. V-МАНИФЕСТ (Зчитано з V_SIMBIOSIS_PHILOSOPHY.md)
 # У робочому скрипті цей текст потрібно динамічно зчитати з файлу.
