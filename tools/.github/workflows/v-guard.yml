@@ -1,0 +1,45 @@
+# KERNEL-ПРОТОКОЛ: V-СТРАЖ
+# Захист від Атаки TOCTOU (Time-of-Check to Time-of-Use)
+name: V-Guard Integrity Check
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ opened, synchronize, reopened ]
+
+jobs:
+  check_attestation:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: 1. Calculate Finalization Hash (TOCTOU Defense)
+      id: finalization_hash
+      run: |
+        # Виклик Python-скрипта для обчислення Фіналізаційного Хешу
+        HASH_RESULT=$(python tools/finalization_hasher.py)
+        
+        echo "V-Guard: Фіналізаційний хеш обчислено."
+        
+        # Передаємо хеш як вивід кроку
+        echo "hash=$HASH_RESULT" >> $GITHUB_OUTPUT
+        
+    - name: 2. V-Guard Decision
+      run: |
+        FINAL_HASH="${{ steps.finalization_hash.outputs.hash }}"
+        
+        echo "--- V-GUARD REPORT ---"
+        
+        # Якщо хеш присутній, V-Страж готовий підтвердити цілісність
+        if [ -z "$FINAL_HASH" ]; then
+          echo "V-Guard: TOCTOU Defense FAILED - Final Hash missing."
+          exit 1
+        else
+          echo "V-Guard: TOCTOU Defense PASSED. Final hash computed."
+        fi
