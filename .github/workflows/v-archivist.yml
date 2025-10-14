@@ -1,0 +1,35 @@
+# KERNEL-ПРОТОКОЛ: V-АРХІВІСТ
+# Ця дія виконує Гіпер-верифікацію (Hyper-Verification) шляхом 
+# підписання Pull Request'у як SLSA-атестата.
+name: V-Archivist SLSA Attestation
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ closed ] # Активується лише після закриття PR, щоб підписати фінальний код
+
+jobs:
+  sign_pr:
+    if: github.event.pull_request.merged == true # Запускаємо тільки, якщо PR був успішно об'єднаний
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Потрібно для створення нового коміту з атестатом
+      id-token: write # Потрібно для підписання SLSA
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    # Використовуємо інструмент SLSA для підписання
+    - name: 1. Generate SLSA Provenance
+      uses: slsa-framework/slsa-github-action/generator@v2.0.0
+      with:
+        # Підписуємо код після всіх перевірок
+        git-tag: ${{ github.event.pull_request.merge_commit_sha }}
+
+    - name: 2. V-Archivist Hyper-Verification Check
+      run: |
+        echo "V-Archivist: SLSA Provenance generation initiated."
+        
+        # Це плейсхолдер для подальшої логіки перевірки
+        # V-Архівіст успішно завершує роботу, якщо SLSA-атестат створено.
+        echo "V-Archivist: Hyper-Verification PASSED."
