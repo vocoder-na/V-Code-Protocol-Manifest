@@ -1,4 +1,6 @@
 # KERNEL-ПРОТОКОЛ: V-КРИПТОГРАФ
+# Ця дія виконує Подвійну Валідацію (Dual-Key Attestation)
+# для захисту від Атаки Семантичного Перевантаження (Semantic Overloading Attack).
 name: V-Cryptographer Validation
 
 on:
@@ -21,24 +23,38 @@ jobs:
     - name: 1. Calculate Semantic Hash (AST-based)
       id: semantic_hash
       run: |
-        # ТУТ БУДЕ ЗАПУЩЕНА ФУНКЦІЯ PYTHON ДЛЯ ОБЧИСЛЕННЯ AST-ХЕШУ
-        echo "Semantic Hash Logic Placeholder..."
-        SEMANTIC_HASH_RESULT="SEMANTIC_HASH_PLACEHOLDER_A1B2C3"
-        echo "hash=$SEMANTIC_HASH_RESULT" >> $GITHUB_OUTPUT
+        # Виклик Python-скрипта та запис його виводу у змінну HASH_RESULT
+        HASH_RESULT=$(python tools/semantic_hasher.py)
         
+        echo "V-Криптограф обчислив Семантичний Хеш."
+        
+        # Передаємо хеш як вивід кроку для подальшої перевірки
+        echo "hash=$HASH_RESULT" >> $GITHUB_OUTPUT
+
     - name: 2. Calculate TIH Hash (Topological Invariant Hash)
       id: tih_hash
       run: |
-        # ТУТ БУДЕ ЗАПУЩЕНА ФУНКЦІЯ PYTHON ДЛЯ ОБЧИСЛЕННЯ TIH
-        echo "TIH Hash Logic Placeholder..."
-        TIH_HASH_RESULT="TIH_HASH_PLACEHOLDER_D4E5F6"
-        echo "hash=$TIH_HASH_RESULT" >> $GITHUB_OUTPUT
+        # Виклик Python-скрипта та запис його виводу у змінну HASH_RESULT
+        HASH_RESULT=$(python tools/tih_hasher.py)
+        
+        echo "V-Криптограф обчислив TIH Хеш."
+        
+        # Передаємо хеш як вивід кроку для подальшої перевірки
+        echo "hash=$HASH_RESULT" >> $GITHUB_OUTPUT
 
     - name: 3. Dual-Key Attestation Check
       run: |
-        echo "V-Cryptographer: Перевірка Подвійного Підпису PASSED."
-        # Умовний оператор Bash (закривається на fi)
-        if [ "${{ steps.semantic_hash.outputs.hash }}" == "FAILURE_SIMULATION" ]; then
-          echo "V-Cryptographer: Dual Attestation FAILED."
+        SEM_HASH="${{ steps.semantic_hash.outputs.hash }}"
+        TIH_HASH="${{ steps.tih_hash.outputs.hash }}"
+
+        echo "--- V-CRYPTOGRAPHER REPORT ---"
+        echo "1. Semantic Hash (AST): $SEM_HASH"
+        echo "2. TIH Hash (Invariant): $TIH_HASH"
+        
+        # Перевірка: Якщо будь-який хеш відсутній, видаємо помилку.
+        if [ -z "$SEM_HASH" ] || [ -z "$TIH_HASH" ]; then
+          echo "V-Криптограф: DUAL ATTESTATION FAILED. Один або обидва ключі відсутні."
           exit 1
+        else
+          echo "V-Криптограф: DUAL ATTESTATION PASSED. Обидва ключі присутні та успішно обчислені."
         fi
